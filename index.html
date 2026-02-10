@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Promise Day – My Babuu 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+      font-family: 'Georgia', serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .heart-bg {
+      position: absolute;
+      bottom: -10vh;
+      font-size: 1.5rem;
+      color: rgba(255, 105, 180, 0.6);
+      animation: floatUp 6s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .envelope {
+      width: 340px;
+      height: 220px;
+      background: #f8c8dc;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      animation: openEnvelope 2.5s forwards;
+      z-index: 10;
+    }
+
+    @keyframes openEnvelope {
+      to {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    .letter {
+      position: absolute;
+      width: 90%;
+      max-width: 500px;
+      background: #fffdf8;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 40px rgba(255, 182, 193, 0.8);
+      display: none;
+      animation: fadeIn 1.5s forwards;
+      z-index: 20;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: #d36c9f;
+    }
+
+    .promise {
+      font-size: 1.1em;
+      line-height: 1.9;
+      white-space: pre-line;
+      min-height: 120px;
+      /* Keep layout stable while typing */
+      margin-bottom: 20px;
+    }
+
+    /* Fingerprint / Heart Lock Button */
+    .fingerprint-btn {
+      width: 70px;
+      height: 70px;
+      background: #f6a5c0;
+      border-radius: 50%;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(246, 165, 192, 0.5);
+      transition: transform 0.2s, background 0.3s;
+      border: 3px solid white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fingerprint-btn:active {
+      transform: scale(0.9);
+      background: #e91e63;
+    }
+
+    .fingerprint-icon {
+      font-size: 2rem;
+      color: white;
+    }
+
+    /* Pulsing effect for the button */
+    .fingerprint-btn::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .photo-container {
+      display: none;
+      margin-top: 20px;
+      animation: zoomInPhoto 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .photo img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes zoomInPhoto {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .final-line {
+      margin-top: 15px;
+      font-size: 1.15em;
+      color: #c2185b;
+      text-align: center;
+      opacity: 0;
+      animation: fadeInText 2s 1s forwards;
+      /* Delay checks out */
+    }
+
+    @keyframes fadeInText {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .instruction-text {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="sweet.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🎙️ Voice Note (Add your file named 'voice.mp3') -->
+  <audio id="voiceNote">
+    <source src="voice.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Hearts Container -->
+  <div id="hearts-container"></div>
+
+  <div class="envelope"></div>
+
+  <div class="letter" id="letter">
+    <h1>Promise Day, Babuu 🤍</h1>
+    <div class="promise" id="promiseText"></div>
+
+    <div class="fingerprint-btn" onclick="nextPromise()" id="nextBtn">
+      <div class="fingerprint-icon">👆</div> <!-- Using emoji as icon for simplicity -->
+    </div>
+    <p class="instruction-text" id="instruction">Tap to promise...</p>
+
+    <div class="photo-container" id="finalPhoto">
+      <div class="photo">
+        <img src="promise.jpeg">
+      </div>
+      <div class="final-line">
+        “Main hamesha aapka banke rahunga<br>
+        aur kabhi aapka saath nahi chhodunga.”
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    const voiceNote = document.getElementById("voiceNote");
+
+    const promises = [
+      `Babuu…  
+is pyaare se letter ke saath  
+main ye promise karta hoon  
+ki main hamesha aapki izzat  
+dil se karunga.`,
+
+      `Babuu,  
+jab bhi aap thak jaogi,  
+main aapka sukoon ban kar  
+aapke saath rahunga.`,
+
+      `Main promise karta hoon  
+ki main aapki baaton ko  
+sirf sununga nahi,  
+samajhne ki poori koshish karunga.`,
+
+      `Babuu,  
+aapki aankhon ke aansu  
+kabhi akele nahi girne dunga,  
+ye mera wada hai.`
+    ];
+
+    let index = 0;
+    const letter = document.getElementById("letter");
+    const textElement = document.getElementById("promiseText");
+    const nextBtn = document.getElementById("nextBtn");
+    const instruction = document.getElementById("instruction");
+    const finalPhoto = document.getElementById("finalPhoto");
+
+    // Function to create floating hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-bg');
+        heart.innerText = ['❤️', '💖', '💕', '🥰'][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+        heart.style.fontSize = Math.random() * 1 + 1 + 'rem';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 300);
+    }
+
+    // Typing Effect Function
+    function typeWriter(text, element, speed = 50) {
+      element.innerHTML = "";
+      let i = 0;
+      nextBtn.style.pointerEvents = "none"; // Disable button while typing
+      nextBtn.style.opacity = "0.5";
+
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          nextBtn.style.pointerEvents = "auto"; // Re-enable button
+          nextBtn.style.opacity = "1";
+        }
+      }
+      type();
+    }
+
+    setTimeout(() => {
+      letter.style.display = "block";
+      createHearts(); // Start floating hearts
+      typeWriter(promises[0], textElement);
+    }, 2600);
+
+    function nextPromise() {
+      // 🔥 SONG STARTS HERE (browser-safe)
+      if (music.paused) {
+        music.play().catch(e => console.log("Audio play failed", e));
+      }
+
+      index++;
+      if (index < promises.length) {
+        typeWriter(promises[index], textElement);
+      } else {
+        // Final Step
+        textElement.style.display = "none";
+        nextBtn.style.display = "none";
+        instruction.style.display = "none";
+
+        // Show Photo & Final Message
+        finalPhoto.style.display = "block";
+
+        // 🎙️ Lower background music and Play Voice Note
+        if (music) music.volume = 0.1; // Very low volume for voice clarity
+        if (voiceNote) {
+          voiceNote.play().catch(e => console.log("Voice note play failed", e));
+
+          // Restore music volume after voice note ends
+          voiceNote.onended = () => {
+            // Slowly fade in music
+            let vol = 0.1;
+            const fadeInterval = setInterval(() => {
+              if (vol < 1.0) {
+                vol += 0.1;
+                if (music) music.volume = Math.min(vol, 1.0);
+              } else {
+                clearInterval(fadeInterval);
+              }
+            }, 200);
+          };
+        }
+      }
+    }
+  </script>
+
+</body>
+
+</html>
